@@ -1,0 +1,16 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import App from './App';
+
+test('renders learn react link', () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>
+  );
+  // The default test looks for "learn react", which is not in the app.
+  // I'll change it to look for something that is actually in the app.
+  // Looking at Navbar.jsx, "SHOPPER" should be present.
+  const linkElement = screen.getByText(/SHOPPER/i);
+  expect(linkElement).toBeInTheDocument();
+});
